@@ -1,0 +1,60 @@
+# Indian Union Budget 2026–27 RAG
+
+Modular Retrieval-Augmented Generation (RAG) assistant for the **Indian Union Budget 2026–27** with a terminal CLI, FastAPI backend, React + Tailwind CSS frontend, and Groq Whisper voice input.
+
+---
+
+## Architecture & Stack
+
+- **Dataset (4 Official PDFs, 206 Pages):**
+  - `budget_speech.pdf` (65 pages)
+  - `memo.pdf` (100 pages — Memorandum Explaining Finance Bill)
+  - `budget_at_a_glance.pdf` (25 pages — Complete, bilingual Hindi/English)
+  - `frbm1.pdf` (16 pages — FRBM / Fiscal Policy Statements)
+- **PDF Parsing & Chunking:** `PyMuPDF4LLM` + `PDFPlumber` table-deduplicated hybrid (`657` chunks, `<= 512` BGE tokens)
+- **Embeddings & Vector Store:** Local `BAAI/bge-small-en-v1.5` (384 dims) + persistent ChromaDB (`data/chroma_db/`)
+- **Orchestration & State:** LangChain + LangGraph (`InMemorySaver`)
+- **LLMs (Groq):** `openai/gpt-oss-20b` (default) and `openai/gpt-oss-120b` (advanced)
+- **Voice Input (Groq):** `whisper-large-v3-turbo` via `POST /api/voice/transcribe` (English, Hindi, Hinglish)
+- **Web Stack:** FastAPI (`api/`) + React + Vite + Tailwind CSS + Lucide React (`frontend/`)
+
+---
+
+## Quick Start
+
+### 1. Python Environment (`.venv`)
+```bash
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+cp .env.example .env
+# Add your GROQ_API_KEY in .env
+```
+
+### 2. Ingestion Pipeline (Already Built in `data/chroma_db/`)
+```bash
+python -m src.ingestion.downloader
+python -m src.ingestion.parser
+python -m src.ingestion.chunker
+python -m src.ingestion.validate_chunks
+python -m src.vectorstore.chroma_store
+```
+
+### 3. Run Terminal CLI
+```bash
+python -m src.cli.main
+```
+
+### 4. Run Web App (FastAPI + React)
+**Terminal 1 (Backend):**
+```bash
+source .venv/bin/activate
+uvicorn api.main:app --reload --port 8000
+```
+
+**Terminal 2 (Frontend):**
+```bash
+cd frontend
+npm install
+npm run dev
+```
+Open `http://localhost:5173`.

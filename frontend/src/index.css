@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    background-color: #fdfbf7;
+    color: #1a1918;
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+  }
+}
+
+.editorial-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75rem 0;
+  font-size: 0.875rem;
+}
+
+.editorial-prose th,
+.editorial-prose td {
+  border: 1px solid #e4ddd5;
+  padding: 0.5rem 0.625rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.editorial-prose th {
+  background-color: #f6f2ea;
+  font-weight: 600;
+}
+
+.editorial-prose ul,
+.editorial-prose ol {
+  padding-left: 1.25rem;
+  margin: 0.5rem 0;
+}
+
+.editorial-prose ul {
+  list-style-type: disc;
+}
+
+.editorial-prose ol {
+  list-style-type: decimal;
+}
