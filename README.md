@@ -25,13 +25,15 @@ Modular Retrieval-Augmented Generation (RAG) assistant for the **Indian Union Bu
 ### 1. Python Environment (`.venv`)
 ```bash
 source .venv/bin/activate
+cd backend
 python -m pip install -r requirements.txt
 cp .env.example .env
-# Add your GROQ_API_KEY in .env
+# Add your GROQ_API_KEY in backend/.env
 ```
 
-### 2. Ingestion Pipeline (Already Built in `data/chroma_db/`)
+### 2. Ingestion Pipeline (Already Built in `backend/data/chroma_db/`)
 ```bash
+cd backend
 python -m src.ingestion.downloader
 python -m src.ingestion.parser
 python -m src.ingestion.chunker
@@ -41,6 +43,8 @@ python -m src.vectorstore.chroma_store
 
 ### 3. Run Terminal CLI
 ```bash
+source .venv/bin/activate
+cd backend
 python -m src.cli.main
 ```
 
@@ -48,6 +52,7 @@ python -m src.cli.main
 **Terminal 1 (Backend):**
 ```bash
 source .venv/bin/activate
+cd backend
 uvicorn api.main:app --reload --port 8000
 ```
 

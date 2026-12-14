@@ -7,10 +7,11 @@ __pycache__/
 
 # Environment variables
 .env
+backend/.env
 
 # Local data & vector store
-data/raw_pdfs/
-data/chroma_db/
+backend/data/raw_pdfs/
+backend/data/chroma_db/
 
 # macOS
 .DS_Store

@@ -18,21 +18,26 @@
 ```text
 budget_rag/
 ├── PLAN.md
-├── requirements.txt
-├── .env / .env.example / .gitignore
-├── data/
-│   ├── raw_pdfs/          # Official downloaded PDFs (4 PDFs, 206 pages)
-│   ├── audit_report.md    # Phase 1D multi-parser audit report
-│   └── chroma_db/         # Persistent local ChromaDB store
-├── src/
-│   ├── config.py          # Central settings (to be created in A1)
-│   ├── ingestion/         # downloader.py, audit_pdfs.py, parser.py, chunker.py
-│   ├── vectorstore/       # HuggingFace embeddings & ChromaDB
-│   ├── graph/             # LangGraph state, nodes, workflow (InMemorySaver)
-│   └── cli/               # Terminal chat interface
-├── api/                   # (B1) FastAPI backend
-├── frontend/              # (B2) React + Tailwind CSS UI
-└── tests/                 # Retrieval & unit tests
+├── README.md
+├── .gitignore
+├── .venv/                   # Python 3.12 virtual environment
+├── backend/
+│   ├── requirements.txt
+│   ├── .env / .env.example
+│   ├── data/
+│   │   ├── raw_pdfs/        # Official downloaded PDFs (4 PDFs, 206 pages)
+│   │   ├── processed/       # Parsed JSONL + validated chunks.jsonl
+│   │   ├── audit_report.md  # Phase 1D multi-parser audit report
+│   │   └── chroma_db/       # Persistent local ChromaDB store (657 vectors)
+│   ├── src/
+│   │   ├── config.py        # Central settings
+│   │   ├── ingestion/       # downloader.py, audit_pdfs.py, parser.py, chunker.py, validate_chunks.py
+│   │   ├── vectorstore/     # HuggingFace embeddings & ChromaDB
+│   │   ├── graph/           # LangGraph state, nodes, workflow (InMemorySaver)
+│   │   └── cli/             # Terminal chat interface
+│   ├── api/                 # FastAPI backend (chat, voice/transcribe, health, documents, reset)
+│   └── tests/               # A4 benchmark & Pre-Track-B validation suite
+└── frontend/                # React + Vite + Tailwind CSS + Lucide UI
 ```
 
 ### Technology Stack (Reconciled with Audit)
@@ -123,3 +128,4 @@ budget_rag/
 - [x] **B2.3:** FastAPI integration & thread/error handling verified
 - [ ] **B2.4:** Responsive layout verified across 320px, 375px, 768px, 1024px, 1440px (`npm run build` passed in 1.43s)
 - [x] **B2.5:** Voice input (`POST /api/voice/transcribe` + `useVoiceRecorder.js` + `ChatInput.jsx`) verified
+- [x] **Restructure:** Moved all backend modules (`api/`, `src/`, `tests/`, `data/`, `requirements.txt`, `.env*`) into `backend/` cleanly without breaking imports or ChromaDB index
