@@ -10,6 +10,8 @@ from tokenizers import Tokenizer
 
 from src.config import EMBEDDING_MODEL
 
+MAX_TOKENS = 512
+
 
 class OnnxBgeEmbeddings(Embeddings):
     """Memory-efficient BGE embedder using ONNX Runtime (no PyTorch required)."""
@@ -29,14 +31,19 @@ class OnnxBgeEmbeddings(Embeddings):
         )
         self._input_names = {inp.name for inp in self._session.get_inputs()}
         self._tokenizer = Tokenizer.from_file(tokenizer_path)
-        self._tokenizer.enable_truncation(max_length=512)
-        self._tokenizer.enable_padding(pad_id=0, pad_token="[PAD]")
         self._batch_size = batch_size
 
     def _encode_batch(self, texts: list[str]) -> list[list[float]]:
         encoded = self._tokenizer.encode_batch(texts)
-        input_ids = np.array([e.ids for e in encoded], dtype=np.int64)
-        attention_mask = np.array([e.attention_mask for e in encoded], dtype=np.int64)
+        truncated = [e.ids[:MAX_TOKENS] for e in encoded]
+        masks = [e.attention_mask[:MAX_TOKENS] for e in encoded]
+        max_len = max((len(ids) for ids in truncated), default=1)
+
+        input_ids = np.zeros((len(truncated), max_len), dtype=np.int64)
+        attention_mask = np.zeros((len(truncated), max_len), dtype=np.int64)
+        for i, (ids, mask) in enumerate(zip(truncated, masks)):
+            input_ids[i, : len(ids)] = ids
+            attention_mask[i, : len(mask)] = mask
 
         feed = {
             "input_ids": input_ids,
