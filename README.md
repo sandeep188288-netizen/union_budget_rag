@@ -63,3 +63,20 @@ npm install
 npm run dev
 ```
 Open `http://localhost:5173`.
+
+---
+
+## Deployment
+
+### 1. Backend (`backend/` → Render / Railway / Docker)
+- **Dockerfile:** `backend/Dockerfile` pre-builds the 657-vector ChromaDB index from `backend/data/processed/chunks.jsonl` and starts `uvicorn api.main:app`.
+- **Render Blueprint:** `render.yaml` at the repo root is pre-configured for `backend/`.
+- **Required Env Vars:**
+  - `GROQ_API_KEY` — Your Groq API key
+  - `ALLOWED_ORIGINS` — Your deployed frontend URL (e.g. `https://union-budget-rag.vercel.app`)
+
+### 2. Frontend (`frontend/` → Vercel)
+- **Root Directory:** `frontend`
+- **Build Command:** `npm run build` | **Output Directory:** `dist`
+- **Required Env Var:**
+  - `VITE_API_BASE_URL` — Your deployed backend `/api` URL (e.g. `https://union-budget-rag-api.onrender.com/api`)

@@ -1,11 +1,17 @@
 import {
   BookOpen,
   Cpu,
+  ExternalLink,
   FileText,
+  Github,
+  Linkedin,
   MessageSquare,
   Plus,
   X,
 } from "lucide-react";
+
+const GITHUB_URL = "https://github.com/sandeep188288-netizen/union_budget_rag";
+const LINKEDIN_URL = "https://www.linkedin.com/in/sandeep-kushwaha-266447379/";
 
 const FALLBACK_DOCS = [
   { doc_type: "speech", title: "Budget Speech (2026-27)" },
@@ -154,13 +160,38 @@ export default function Sidebar({
           )}
         </div>
 
-        <div className="px-4 py-2.5 border-t border-border text-xs text-muted flex items-center justify-between">
-          <span>Index Status</span>
-          <span className="font-mono text-ink">
-            {health?.status === "ok"
-              ? `${health.indexed_vectors} vectors`
-              : "Offline"}
-          </span>
+        <div className="px-4 py-3 border-t border-border space-y-2.5">
+          <div className="flex items-center justify-between text-xs text-muted">
+            <span>Index Status</span>
+            <span className="font-mono text-ink">
+              {health?.status === "ok"
+                ? `${health.indexed_vectors} vectors`
+                : "Offline"}
+            </span>
+          </div>
+
+          <div className="pt-2 border-t border-border flex items-center gap-2">
+            <a
+              href={GITHUB_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-ink bg-paper border border-border hover:border-accent rounded-md transition-colors"
+            >
+              <Github className="w-3.5 h-3.5 text-accent shrink-0" />
+              <span>GitHub</span>
+              <ExternalLink className="w-3 h-3 text-muted shrink-0" />
+            </a>
+            <a
+              href={LINKEDIN_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-ink bg-paper border border-border hover:border-accent rounded-md transition-colors"
+            >
+              <Linkedin className="w-3.5 h-3.5 text-accent shrink-0" />
+              <span>LinkedIn</span>
+              <ExternalLink className="w-3 h-3 text-muted shrink-0" />
+            </a>
+          </div>
         </div>
       </aside>
     </>

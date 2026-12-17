@@ -129,3 +129,4 @@ budget_rag/
 - [ ] **B2.4:** Responsive layout verified across 320px, 375px, 768px, 1024px, 1440px (`npm run build` passed in 1.43s)
 - [x] **B2.5:** Voice input (`POST /api/voice/transcribe` + `useVoiceRecorder.js` + `ChatInput.jsx`) verified
 - [x] **Restructure:** Moved all backend modules (`api/`, `src/`, `tests/`, `data/`, `requirements.txt`, `.env*`) into `backend/` cleanly without breaking imports or ChromaDB index
+- [x] **Deployment & Profile Links:** Added GitHub & LinkedIn links in `frontend/` (`Sidebar.jsx`, `App.jsx`), added `backend/Dockerfile`, `render.yaml`, `frontend/vercel.json`, and `ALLOWED_ORIGINS` CORS support

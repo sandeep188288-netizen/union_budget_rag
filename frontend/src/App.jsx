@@ -1,4 +1,4 @@
-import { Menu, PanelRightOpen } from "lucide-react";
+import { Github, Linkedin, Menu, PanelRightOpen } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   fetchDocuments,
@@ -181,20 +181,44 @@ export default function App() {
             </h1>
           </div>
 
-          <button
-            type="button"
-            onClick={() => handleOpenSources(latestAssistantSources, null)}
-            disabled={latestAssistantSources.length === 0}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium border border-border rounded-md bg-surface hover:border-accent disabled:opacity-40 text-ink shrink-0"
-          >
-            <PanelRightOpen className="w-3.5 h-3.5 text-accent" />
-            <span className="hidden sm:inline">Sources</span>
-            {latestAssistantSources.length > 0 && (
-              <span className="font-mono text-accent">
-                ({latestAssistantSources.length})
-              </span>
-            )}
-          </button>
+          <div className="flex items-center gap-2 shrink-0">
+            <a
+              href="https://github.com/sandeep188288-netizen/union_budget_rag"
+              target="_blank"
+              rel="noreferrer"
+              className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium border border-border rounded-md bg-paper hover:border-accent text-ink transition-colors"
+              aria-label="GitHub Repository"
+              title="View GitHub Repository"
+            >
+              <Github className="w-3.5 h-3.5 text-accent" />
+              <span className="hidden md:inline">GitHub</span>
+            </a>
+            <a
+              href="https://www.linkedin.com/in/sandeep-kushwaha-266447379/"
+              target="_blank"
+              rel="noreferrer"
+              className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium border border-border rounded-md bg-paper hover:border-accent text-ink transition-colors"
+              aria-label="LinkedIn Profile"
+              title="Connect on LinkedIn"
+            >
+              <Linkedin className="w-3.5 h-3.5 text-accent" />
+              <span className="hidden md:inline">LinkedIn</span>
+            </a>
+            <button
+              type="button"
+              onClick={() => handleOpenSources(latestAssistantSources, null)}
+              disabled={latestAssistantSources.length === 0}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium border border-border rounded-md bg-surface hover:border-accent disabled:opacity-40 text-ink shrink-0"
+            >
+              <PanelRightOpen className="w-3.5 h-3.5 text-accent" />
+              <span className="hidden sm:inline">Sources</span>
+              {latestAssistantSources.length > 0 && (
+                <span className="font-mono text-accent">
+                  ({latestAssistantSources.length})
+                </span>
+              )}
+            </button>
+          </div>
         </header>
 
         <MessageList
