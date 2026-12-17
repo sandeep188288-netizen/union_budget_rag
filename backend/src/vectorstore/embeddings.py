@@ -34,7 +34,10 @@ class OnnxBgeEmbeddings(Embeddings):
         self._batch_size = batch_size
 
     def _encode_batch(self, texts: list[str]) -> list[list[float]]:
-        encoded = self._tokenizer.encode_batch(texts)
+        if hasattr(self._tokenizer, "encode_batch"):
+            encoded = self._tokenizer.encode_batch(texts)
+        else:
+            encoded = [self._tokenizer.encode(t) for t in texts]
         truncated = [e.ids[:MAX_TOKENS] for e in encoded]
         masks = [e.attention_mask[:MAX_TOKENS] for e in encoded]
         max_len = max((len(ids) for ids in truncated), default=1)
