@@ -1,6 +1,7 @@
 """Persistent local ChromaDB indexing and retrieval for Union Budget 2026-27."""
 
 import argparse
+from functools import lru_cache
 import gc
 import json
 from pathlib import Path
@@ -49,8 +50,9 @@ def load_chunks(chunks_path: Path = CHUNKS_PATH) -> list[dict]:
     ]
 
 
+@lru_cache(maxsize=1)
 def get_vectorstore(persist_dir: Path = CHROMA_PERSIST_DIR) -> Chroma:
-    """Open the persistent ChromaDB collection."""
+    """Open and cache the persistent ChromaDB collection."""
     persist_dir.mkdir(parents=True, exist_ok=True)
     return Chroma(
         collection_name=CHROMA_COLLECTION_NAME,

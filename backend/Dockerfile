@@ -6,17 +6,15 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
-COPY requirements.txt .
+COPY requirements-deploy.txt .
 
-# Install CPU-only PyTorch first to keep the Linux container lean, then app deps.
 RUN pip install --upgrade pip && \
-    pip install --index-url https://download.pytorch.org/whl/cpu torch && \
-    pip install -r requirements.txt
+    pip install -r requirements-deploy.txt
 
 COPY . .
 
-# Pre-build persistent ChromaDB index from validated chunks.jsonl (657 vectors).
-RUN python -m src.vectorstore.chroma_store
+# Pre-build persistent ChromaDB index from validated chunks.jsonl (657 vectors) using ONNX BGE.
+RUN python -m src.vectorstore.chroma_store --rebuild
 
 EXPOSE 8000
 
