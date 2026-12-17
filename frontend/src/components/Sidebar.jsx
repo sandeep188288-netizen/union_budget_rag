@@ -10,7 +10,7 @@ import {
   X,
 } from "lucide-react";
 
-const GITHUB_URL = "https://github.com/sandeep188288-netizen/union_budget_rag";
+const GITHUB_URL = "https://github.com/sandeep188288-netizen";
 const LINKEDIN_URL = "https://www.linkedin.com/in/sandeep-kushwaha-266447379/";
 
 const FALLBACK_DOCS = [

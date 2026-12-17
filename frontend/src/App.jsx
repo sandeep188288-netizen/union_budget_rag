@@ -183,12 +183,12 @@ export default function App() {
 
           <div className="flex items-center gap-2 shrink-0">
             <a
-              href="https://github.com/sandeep188288-netizen/union_budget_rag"
+              href="https://github.com/sandeep188288-netizen"
               target="_blank"
               rel="noreferrer"
               className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium border border-border rounded-md bg-paper hover:border-accent text-ink transition-colors"
-              aria-label="GitHub Repository"
-              title="View GitHub Repository"
+              aria-label="GitHub Profile"
+              title="Visit GitHub Profile"
             >
               <Github className="w-3.5 h-3.5 text-accent" />
               <span className="hidden md:inline">GitHub</span>
